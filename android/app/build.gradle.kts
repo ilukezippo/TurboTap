@@ -19,7 +19,7 @@ android {
         // Release key lives outside the repo; falls back to the debug key for local test builds.
         create("release") {
             val ks = System.getenv("TURBOTAP_KEYSTORE")
-            if (ks != null && file(ks).exists()) {
+            if (!ks.isNullOrBlank() && file(ks).exists()) {
                 storeFile = file(ks)
                 storePassword = System.getenv("TURBOTAP_KEYSTORE_PASSWORD")
                 keyAlias = System.getenv("TURBOTAP_KEY_ALIAS")
