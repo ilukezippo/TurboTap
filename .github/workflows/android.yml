@@ -65,11 +65,29 @@ jobs:
           path: ${{ runner.temp }}/TurboTap-Android.apk
           retention-days: 14
 
-      - name: Publish release (signed builds only, once per version)
-        if: steps.key.outputs.signed == 'true' && github.ref == 'refs/heads/main'
+      # Without signing secrets, a release can still be published from an APK that was signed
+      # locally with the TurboTap key and committed as android/release/TurboTap-Android.apk.
+      - name: Pick the APK to publish
+        id: apk
+        run: |
+          if [ "${{ steps.key.outputs.signed }}" = "true" ]; then
+            echo "path=$RUNNER_TEMP/TurboTap-Android.apk" >> "$GITHUB_OUTPUT"
+          elif [ -f release/TurboTap-Android.apk ]; then
+            AAPT2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+            APK_VER=$("$AAPT2" dump badging release/TurboTap-Android.apk | grep -oP "versionName='\K[^']+")
+            if [ "$APK_VER" != "${{ steps.ver.outputs.version }}" ]; then
+              echo "::warning::release/TurboTap-Android.apk is $APK_VER but the code is ${{ steps.ver.outputs.version }} - not publishing"
+            else
+              echo "path=$PWD/release/TurboTap-Android.apk" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
+      - name: Publish release (once per version)
+        if: steps.apk.outputs.path != '' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.ver.outputs.version }}
+          APK: ${{ steps.apk.outputs.path }}
         run: |
           TAG="android-v$VERSION"
           if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
@@ -80,11 +98,14 @@ jobs:
             echo
             echo "**Download:** \`TurboTap-Android.apk\` below. Android 8 or newer."
             echo
+            echo "After installing, open TurboTap and turn on *TurboTap auto-tapper* in Accessibility settings. If the switch is greyed out: App info → ⋮ → *Allow restricted settings*."
+            echo
             echo "## What's new"
             awk -v head="## Android $VERSION" 'index($0, head) == 1 {on = 1; next} /^## / {if (on) exit} on' ../CHANGELOG.md
           } > "$RUNNER_TEMP/notes.md"
           # --latest=false keeps the Windows release as "latest", so the Windows download link keeps working
-          gh release create "$TAG" "$RUNNER_TEMP/TurboTap-Android.apk" -R "$GITHUB_REPOSITORY" \
+          mkdir -p "$RUNNER_TEMP/pub" && cp "$APK" "$RUNNER_TEMP/pub/TurboTap-Android.apk"
+          gh release create "$TAG" "$RUNNER_TEMP/pub/TurboTap-Android.apk" -R "$GITHUB_REPOSITORY" \
             --title "TurboTap for Android $VERSION" --notes-file "$RUNNER_TEMP/notes.md" --latest=false --target "$GITHUB_SHA"
           # point the README's Android download button at the new APK
           cd ..
