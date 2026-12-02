@@ -3,7 +3,7 @@ name: Build TurboTap
 on:
   push:
     branches: [main]
-    paths-ignore: ["*.md", "shots/**"]
+    paths-ignore: ["*.md", "shots/**", "android/**", ".github/workflows/android.yml"]
   workflow_dispatch:
 
 permissions:

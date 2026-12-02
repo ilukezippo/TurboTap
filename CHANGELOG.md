@@ -1,6 +1,19 @@
 # Changelog
 
-## 1.0
+Windows releases are tagged `v1.0`, `v1.1`… and Android releases `android-v1.0`, `android-v1.1`…
+
+## Android 1.0
+
+First Android release.
+
+- Auto-tapper: place a target, press ▶ and it taps for you, 1-25 taps per second
+- Floating controls over any app (start/stop, add/remove targets, tap counter)
+- Up to 9 targets that take turns; targets are remembered
+- Random spot and random timing for human-like tapping
+- Stop automatically after a number of taps or minutes; Volume Down stops instantly
+- No root needed; checks GitHub for updates
+
+## 1.0 (Windows)
 
 First release.
 

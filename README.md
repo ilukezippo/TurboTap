@@ -6,29 +6,34 @@
 
 <p align="center">
   <b>Hold a button. TurboTap taps it for you.</b><br>
-  Rapid-fire for your keyboard, mouse and game controller on Windows. One small app, no install.
+  Rapid-fire for your keyboard, mouse and game controller on Windows,<br>
+  and an auto-tapper for your phone on Android.
 </p>
 
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/github/downloads/ilukezippo/TurboTap/total?label=downloads&color=6a6aff" alt="Downloads"></a>
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/ilukezippo/TurboTap?color=2b2c30" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-2b2c30" alt="Windows 10 and 11">
+  <img src="https://img.shields.io/badge/Android-8%2B-2b2c30" alt="Android 8 and newer">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2b2c30" alt="MIT License"></a>
   <a href="../../stargazers"><img src="https://img.shields.io/github/stars/ilukezippo/TurboTap?style=flat&color=6a6aff" alt="GitHub stars"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/ilukezippo/TurboTap/releases/latest/download/TurboTap.exe"><img src="assets/download-button.svg" width="340" alt="Download TurboTap for Windows"></a>
+  &nbsp;
+  <a href="https://github.com/ilukezippo/TurboTap/releases/download/android-v1.0/TurboTap-Android.apk"><img src="assets/download-button-android.svg" width="340" alt="Download TurboTap for Android"></a>
 </p>
 
 <p align="center">
-  <sub>Downloads <code>TurboTap.exe</code> straight away. Just run it, nothing to install.</sub>
+  <sub>Windows: <code>TurboTap.exe</code>, just run it, nothing to install. Android: <code>TurboTap-Android.apk</code>, see <a href="#android">Android</a>.</sub>
 </p>
 
 <p align="center">
   <a href="../../releases/latest">All downloads</a> ·
   <a href="#how-to-use">How to use</a> ·
   <a href="#controller-turbo">Controller turbo</a> ·
+  <a href="#android">Android</a> ·
   <a href="#questions">Questions</a> ·
   <a href="CHANGELOG.md">What's new</a> ·
   <a href="#build-from-source">Build</a>
@@ -88,6 +93,31 @@ In **Tester → Gamepad**, choose *TurboTap virtual* in the list to see exactly 
   <img src="shots/about.png" width="440" alt="About tab">
 </p>
 
+## Android
+
+**TurboTap for Android** taps the screen for you, perfect for spamming likes on a live stream or any game that wants rapid taps. Put a target where you want the taps, press ▶ and it keeps tapping until you press ■.
+
+<p align="center">
+  <img src="shots/android_overlay.png" width="300" alt="TurboTap floating controls tapping over a live stream">
+  &nbsp;&nbsp;
+  <img src="shots/android_main.png" width="300" alt="TurboTap for Android settings">
+</p>
+
+- **Floating controls** over any app: start/stop, add or remove targets, and a tap counter. Drag them anywhere by the lightning bolt.
+- **Up to 9 targets** that take turns, remembered for next time.
+- **1–25 taps per second**, with a **random spot** around the target and **random timing** so it looks human.
+- **Stops by itself** after a number of taps or minutes, or instantly with **Volume Down**.
+- **No root.** It taps through Android's Accessibility service, doesn't read your screen, and nothing leaves your phone.
+
+**Set up (once):**
+
+1. [Download `TurboTap-Android.apk`](https://github.com/ilukezippo/TurboTap/releases/download/android-v1.0/TurboTap-Android.apk) on your phone, open it and allow installing.
+2. Open TurboTap → **Open Accessibility settings** → turn on **TurboTap auto-tapper** (on Samsung it's under *Installed apps*).
+3. Switch greyed out ("Restricted setting")? In TurboTap tap **Open App info** → **⋮** (top right) → **Allow restricted settings**, then repeat step 2. Android does this for every app installed from an APK.
+4. Tap **Show floating controls**, open your app, drag the target into place and press **▶**.
+
+> Some apps stop counting taps that come in very fast. A medium speed with both random options on works well.
+
 ## Questions
 
 **Windows says "Windows protected your PC".** TurboTap isn't code-signed yet. Click *More info → Run anyway*. If Edge holds the download, choose *… → Keep → Show more → Keep anyway*.
@@ -99,6 +129,8 @@ In **Tester → Gamepad**, choose *TurboTap virtual* in the list to see exactly 
 **Can I get banned?** Online games with anti-cheat may treat turbo as a macro. Use it in single-player and offline games.
 
 **Where are my settings?** `%APPDATA%\TurboTap` (settings and profiles).
+
+**Android: I can't turn on the Accessibility switch.** See step 3 in [Android](#android): allow restricted settings in App info first.
 
 ## Build from source
 
@@ -116,6 +148,8 @@ build.bat
 ```
 
 Every push to `main` builds the app on GitHub Actions; bumping `APP_VERSION` in `TurboTap.pyw` and adding a `CHANGELOG.md` entry publishes a new release.
+
+**Android:** the app is in [`android/`](android). Open it in Android Studio, or run `gradlew assembleRelease` there. See [android/BUILDING.md](android/BUILDING.md) for signing.
 
 ## Thanks
 

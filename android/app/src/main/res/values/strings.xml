@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">TurboTap</string>
+    <string name="service_label">TurboTap auto-tapper</string>
+    <string name="service_summary">Taps the screen for you at the points you place.</string>
+    <string name="service_description">TurboTap uses this to tap the screen at the target points you place with its floating controls, at the speed you choose. It only taps while you have pressed Start, it does not read what is on your screen, and nothing leaves your phone.</string>
+</resources>
