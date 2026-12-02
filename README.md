@@ -111,10 +111,15 @@ In **Tester → Gamepad**, choose *TurboTap virtual* in the list to see exactly 
 
 **Set up (once):**
 
-1. [Download `TurboTap-Android.apk`](https://github.com/ilukezippo/TurboTap/releases/download/android-v1.0/TurboTap-Android.apk) on your phone, open it and allow installing.
-2. Open TurboTap → **Open Accessibility settings** → turn on **TurboTap auto-tapper** (on Samsung it's under *Installed apps*).
-3. Switch greyed out ("Restricted setting")? In TurboTap tap **Open App info** → **⋮** (top right) → **Allow restricted settings**, then repeat step 2. Android does this for every app installed from an APK.
-4. Tap **Show floating controls**, open your app, drag the target into place and press **▶**.
+Android protects you from apps installed outside the Play Store, and an app that can tap the screen for you is exactly what it watches for. Follow these steps in order:
+
+1. **Turn off Play Protect for now.** Open the **Play Store** → tap your **profile picture** (top right) → **Play Protect** → **⚙** (top right) → turn off **Scan apps with Play Protect**. Otherwise it shows *"App blocked to protect your device"* and refuses to install TurboTap.
+2. **Install TurboTap.** [Download `TurboTap-Android.apk`](https://github.com/ilukezippo/TurboTap/releases/download/android-v1.0/TurboTap-Android.apk) on your phone, open it, allow installing from your browser if asked, and tap **Install**.
+3. **Allow restricted settings.** Open **Settings** → **Apps** → **TurboTap** → tap **⋮** (top right) → **Allow restricted settings** and confirm. Without this, Android shows *"App was denied access"* when you try the next step.
+4. **Turn on the accessibility service.** Open **Settings** → **Accessibility** → **Installed apps** → **TurboTap auto-tapper** → switch it **on** and tap **Allow**. (TurboTap's own **Open Accessibility settings** button takes you there too.)
+5. **Start tapping.** Open TurboTap → **Show floating controls**, open your app, drag the target into place and press **▶**.
+
+You can turn Play Protect back on afterwards. If it later warns about TurboTap, choose to keep the app.
 
 > Some apps stop counting taps that come in very fast. A medium speed with both random options on works well.
 
@@ -130,7 +135,9 @@ In **Tester → Gamepad**, choose *TurboTap virtual* in the list to see exactly 
 
 **Where are my settings?** `%APPDATA%\TurboTap` (settings and profiles).
 
-**Android: I can't turn on the Accessibility switch.** See step 3 in [Android](#android): allow restricted settings in App info first.
+**Android: "App blocked to protect your device".** That's Google Play Protect. Turn it off before installing (step 1 in [Android](#android)), then install again.
+
+**Android: "App was denied access" or the Accessibility switch is greyed out.** Allow restricted settings first: **Settings → Apps → TurboTap → ⋮ → Allow restricted settings** (step 3 in [Android](#android)), then turn the switch on.
 
 ## Build from source
 
